@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Generator</title>
+
+    <link rel="stylesheet" href="style_qrcode.css">
+</head>
+<style>
+    * {
+    padding: 0;
+    margin: 0;
+
+}
+
+.body {
+    height: 90vw;
+    width: 100vw;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: #A7A5C6;
+
+}
+
+#text {
+    height: 8vh;
+    width: 80vw;
+    border: 2px solid black;
+    border-radius: 30px;
+    margin: 20px;
+    padding: 4px;
+
+}
+
+#generate {
+    min-height: 50px;
+    min-width: 90px;
+    background-color: #6D8A96;
+    height: 10vw;
+    width: 20vw;
+    border: 2px solid black;
+    border-radius: 30px;
+    margin: 40px;
+    padding: 4px;
+    font-size: 1.2rem;
+
+
+}
+
+#generate:hover {
+    background-color: rgb(135, 216, 193);
+    border: 2px solid white;
+    color: white;
+
+}
+
+#generate:active {
+    background-color: #8797B2;
+    color: black;
+
+}
+
+#qrcode {
+    height: 80vw;
+    width: 80vw;
+    min-width: 250px;
+    min-height: 250px;
+    border: 2px solid #5D707F;
+    border-radius: 30px;
+    background-color: #66CED6;
+    margin: 40px;
+
+}
+
+img {
+    padding: 20px;
+}
+
+@media (max-width:580px) {
+    .body {
+        height: 90vh;
+        width: 100vw;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background-color: #A7A5C6;
+
+    }
+
+    #text {
+        height: 8vh;
+        width: 80vw;
+        border: 2px solid black;
+        border-radius: 30px;
+        margin: 20px;
+        padding: 4px;
+        min-height: 45px;
+        min-width: 400px;
+
+    }
+
+    #generate {
+        background-color: #6D8A96;
+        /* height: 12vw;
+        width: 30vw; */
+        border: 2px solid black;
+        border-radius: 30px;
+        margin: 40px;
+        padding: 8px;
+        min-height: 50px;
+        min-width: 90px;
+        font-size: 0.9rem;
+
+
+    }
+
+}
+
+
+</style>
+
+<body class="body">
+
+    <input type="text" id="text" placeholder=" Enter the link">
+    <button id="generate">Generate QR</button>
+
+    <div id="qrcode"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script>
+        const button = document.getElementById("generate");
+        const qrDiv = document.getElementById("qrcode");
+
+        button.addEventListener("click", () => {
+            qrDiv.innerHTML = ""; // Clear previous QR
+
+            new QRCode(qrDiv, {
+                text: document.getElementById("text").value,
+                width: 200,
+                height: 200
+            });
+        });
+    </script>
+
+</body>
+
+</html>
